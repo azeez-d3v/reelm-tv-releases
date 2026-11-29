@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Reelm TV: the mark in House Lights. Room black, the letter in screen
+       white, its play-shaped counter lit in aisle amber. -->
+  <rect width="1024" height="1024" fill="#050505"/>
+  <g transform="translate(132.5 160) scale(11)">
+    <path fill="#ffb347" d="M28 24v10h5l9-5-9-5h-5Z"/>
+    <path fill="#f4efe6" fill-rule="evenodd" d="M17 50V14h17c11.1 0 18 5.9 18 15.8 0 6.3-3.5 11.1-9.7 13.5L52 50H38.8l-8.7-7H28v7H17Zm11-26v10h5l9-5-9-5h-5Z"/>
+  </g>
+</svg>

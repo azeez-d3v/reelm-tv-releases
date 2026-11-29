@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reelm TV: download for Android TV</title>
+    <meta name="description" content="Reelm TV is a film and series player for Android TV, made for the remote. Download the APK, see what it does and how to install it." />
+    <meta name="theme-color" content="#050505" />
+    <link rel="icon" href="img/mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/Jost-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face {
+        font-family: "Jost";
+        src: url("fonts/Jost-Variable.woff2") format("woff2");
+        font-weight: 300 700;
+        font-display: swap;
+      }
+
+      :root {
+        --room: #050505;
+        --white: #f4efe6;
+        --amber: #ffb347;
+        --reading: rgb(244 239 230 / 0.82);
+        --quiet: rgb(244 239 230 / 0.6);
+        --line: rgb(244 239 230 / 0.2);
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: var(--room);
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        color: var(--white);
+        font: 400 clamp(17px, 0.5vw + 15px, 20px) / 1.55 "Jost", "Futura", "Century Gothic", ui-sans-serif, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      ::selection {
+        background: var(--amber);
+        color: var(--room);
+      }
+
+      a {
+        color: inherit;
+        text-decoration-color: var(--line);
+        text-underline-offset: 0.22em;
+      }
+
+      a:hover {
+        text-decoration-color: var(--amber);
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--amber);
+        outline-offset: 3px;
+      }
+
+      .wrap {
+        width: min(1120px, 100% - 2 * clamp(20px, 5vw, 56px));
+        margin-inline: auto;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding-block: clamp(22px, 4vw, 40px);
+        font-size: 22px;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+      }
+
+      header img {
+        width: 40px;
+        height: 40px;
+      }
+
+      h1 {
+        max-width: 17ch;
+        margin: clamp(20px, 6vw, 72px) 0 0;
+        font-size: clamp(40px, 6.4vw, 84px);
+        font-weight: 500;
+        line-height: 1.02;
+        letter-spacing: 0.005em;
+        text-wrap: balance;
+      }
+
+      .lede {
+        max-width: 46ch;
+        margin: clamp(18px, 2.4vw, 28px) 0 0;
+        color: var(--reading);
+        font-size: clamp(19px, 0.7vw + 16px, 24px);
+        line-height: 1.45;
+      }
+
+      .get {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px 28px;
+        align-items: center;
+        margin-top: clamp(26px, 3.4vw, 44px);
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 60px;
+        padding: 0 30px;
+        background: var(--white);
+        color: var(--room);
+        font-size: 21px;
+        font-weight: 500;
+        line-height: 1;
+        text-decoration: none;
+        transition: background-color 180ms var(--ease);
+      }
+
+      .button:hover {
+        background: #fff;
+      }
+
+      .button:active {
+        background: rgb(244 239 230 / 0.7);
+      }
+
+      .button svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .facts {
+        margin: 0;
+        color: var(--quiet);
+        font-size: 17px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .facts b {
+        color: var(--amber);
+        font-weight: 500;
+      }
+
+      .screen {
+        margin: clamp(40px, 7vw, 96px) 0 0;
+      }
+
+      figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        background: #0b0b0b;
+      }
+
+      figcaption {
+        margin-top: 12px;
+        color: var(--quiet);
+        font-size: 16px;
+      }
+
+      h2 {
+        margin: clamp(64px, 10vw, 136px) 0 0;
+        font-size: clamp(28px, 2.6vw + 14px, 44px);
+        font-weight: 500;
+        line-height: 1.1;
+        letter-spacing: 0.01em;
+      }
+
+      .does {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+        gap: 0 clamp(28px, 5vw, 72px);
+        margin: clamp(20px, 3vw, 36px) 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .does li {
+        padding-block: 22px;
+        border-top: 1px solid var(--line);
+      }
+
+      .does h3 {
+        margin: 0 0 6px;
+        font-size: 22px;
+        font-weight: 500;
+        line-height: 1.2;
+      }
+
+      .does p {
+        max-width: 44ch;
+        margin: 0;
+        color: var(--reading);
+      }
+
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+        gap: clamp(20px, 3vw, 36px);
+        margin-top: clamp(28px, 4vw, 48px);
+      }
+
+      .pair figure {
+        margin: 0;
+      }
+
+      ol {
+        max-width: 62ch;
+        margin: clamp(20px, 3vw, 36px) 0 0;
+        padding: 0;
+        counter-reset: step;
+        list-style: none;
+      }
+
+      ol li {
+        position: relative;
+        padding: 18px 0 18px 54px;
+        border-top: 1px solid var(--line);
+        color: var(--reading);
+        counter-increment: step;
+      }
+
+      ol li::before {
+        content: counter(step);
+        position: absolute;
+        top: 14px;
+        left: 0;
+        color: var(--white);
+        font-size: 28px;
+        font-weight: 500;
+        line-height: 1.2;
+        font-variant-numeric: tabular-nums;
+      }
+
+      code {
+        padding: 2px 8px;
+        border: 1px solid var(--line);
+        color: var(--white);
+        font: inherit;
+        white-space: nowrap;
+      }
+
+      footer {
+        margin-top: clamp(64px, 10vw, 136px);
+        padding-block: 28px 44px;
+        border-top: 1px solid var(--line);
+        color: var(--quiet);
+        font-size: 16px;
+      }
+
+      footer p {
+        max-width: 70ch;
+        margin: 0 0 8px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <img src="img/mark.svg" alt="" width="40" height="40" />
+        Reelm TV
+      </header>
+
+      <main>
+        <h1>Films and series, made for the remote.</h1>
+        <p class="lede">Reelm TV is a player for Android TV. It finds a title, plays it with the television's own decoders, and stays out of the way while it does.</p>
+
+        <div class="get">
+          <a class="button" href="/apk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></svg>
+            Download for Android TV
+          </a>
+          <p class="facts">Version <b id="version">0.4.0</b> · <span id="size">9 MB</span> · Android 7 or later · updates itself</p>
+        </div>
+
+        <figure class="screen">
+          <img src="img/title-live.jpg" width="1600" height="900" alt="A title's page on the television: the film itself is playing behind the page, with Resume, Start again and My list down the left." />
+          <figcaption>A title you are part-way through: the film carries on behind its own page, and the page lifts away.</figcaption>
+        </figure>
+
+        <h2>What it does</h2>
+        <ul class="does">
+          <li>
+            <h3>Everything by remote</h3>
+            <p>One highlight, moved with the D-pad. No pointer, no keyboard to pair, and Back always has an answer.</p>
+          </li>
+          <li>
+            <h3>Picks up where you left it</h3>
+            <p>Open a title you have started and it is already playing from your place. Leave the player and the page waits on the frame you left.</p>
+          </li>
+          <li>
+            <h3>Sources and qualities, side by side</h3>
+            <p>Each source a title can play from is listed with what it offers, up to 4K. Choose one, or let the app take the first that has it.</p>
+          </li>
+          <li>
+            <h3>Subtitles by language</h3>
+            <p>Pick a language, then the version that fits your copy. Size and timing can be set while the film plays.</p>
+          </li>
+          <li>
+            <h3>The television's own player</h3>
+            <p>Films are decoded by the set, not by a web page, so 4K and surround sound play as the television plays anything else.</p>
+          </li>
+          <li>
+            <h3>No ads, and it keeps itself current</h3>
+            <p>Nothing plays before or over a film. A new version is fetched and installed when the app starts.</p>
+          </li>
+        </ul>
+
+        <div class="pair">
+          <figure>
+            <img src="img/home.jpg" width="1600" height="900" loading="lazy" alt="Home on the television: Continue watching, then rows of posters, with the highlighted title named at the top." />
+            <figcaption>Home: what you were watching first, then rows to choose from.</figcaption>
+          </figure>
+          <figure>
+            <img src="img/sources.jpg" width="1600" height="900" loading="lazy" alt="The Sources board over a playing film: five sources down the left, the qualities of the highlighted one down the right." />
+            <figcaption>The Sources board, over the film.</figcaption>
+          </figure>
+        </div>
+
+        <h2>Putting it on a television</h2>
+        <ol>
+          <li>On the television, open a browser or the Downloader app and go to <code>tv.azeez.app/apk</code>. The APK downloads.</li>
+          <li>Open it. The television asks once whether that app may install others; allow it, then choose Install.</li>
+          <li>Start Reelm TV and sign in with Google. It plays from your own FebBox account, so it asks for that sign-in and nothing else.</li>
+        </ol>
+      </main>
+
+      <footer>
+        <p>Every version is published at <a href="https://github.com/azeez-d3v/reelm-tv-releases/releases">github.com/azeez-d3v/reelm-tv-releases</a>.</p>
+        <p>Reelm TV is a player. It is not affiliated with FebBox or with any film, series or studio shown here.</p>
+      </footer>
+    </div>
+
+    <script>
+      // The version and size shown are the newest release's, when it can be asked.
+      fetch("https://api.github.com/repos/azeez-d3v/reelm-tv-releases/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
+        .then((response) => (response.ok ? response.json() : null))
+        .then((release) => {
+          const apk = release && release.assets && release.assets.find((asset) => asset.name.endsWith(".apk"));
+          if (!apk || !/^v?\d+\.\d+/.test(release.tag_name)) return;
+          document.getElementById("version").textContent = release.tag_name.replace(/^v/, "");
+          document.getElementById("size").textContent = Math.round(apk.size / 1e6) + " MB";
+        })
+        .catch(() => {});
+    </script>
+  </body>
+</html>

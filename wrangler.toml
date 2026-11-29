@@ -1,0 +1,12 @@
+# The download page at tv.azeez.app: a folder of static files, served by a
+# Cloudflare Worker with no code of its own.
+#   npx wrangler deploy
+name = "reelm-tv-site"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./site"
+
+[[routes]]
+pattern = "tv.azeez.app"
+custom_domain = true
