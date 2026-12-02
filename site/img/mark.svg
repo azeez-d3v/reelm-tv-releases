@@ -1,10 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <!-- Reelm TV: the mark, "Projector" (2026-11-30), on room black. The R in
-       screen white with the play triangle cut out of its bowl; its leg a beam
-       of amber light fading out. Drawn on its 116 x 100 grid at 4x, centred
-       on (57, 50) of that grid: right of the letter's middle, so the R and its
-       faint beam sit balanced, and every inked point within 294 of the
-       centre, inside the adaptive icon's safe zone (a circle of radius 313). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Reelm TV: the mark, "Projector", on room black. The R in screen white
+       with the play triangle cut out of its bowl; its leg a beam of amber
+       light fading out. Set close in its square, for a page header and a
+       browser tab (the app's launcher icon keeps a wider margin). -->
   <defs>
     <linearGradient id="beam" x1="44" y1="60" x2="112" y2="96" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#ffdca6"/>
@@ -12,8 +10,8 @@
       <stop offset="1" stop-color="#ffb347" stop-opacity=".12"/>
     </linearGradient>
   </defs>
-  <rect width="1024" height="1024" fill="#050505"/>
-  <g transform="translate(284 312) scale(4)">
+  <rect width="128" height="128" fill="#050505"/>
+  <g transform="translate(2 14)">
     <path fill="url(#beam)" d="M38 58 58 56 116 94H60Z"/>
     <path fill="#f4efe6" fill-rule="evenodd" d="M8 6H52a27 27 0 0 1 0 54H32V94H8ZM35 19v28l24.2-14Z"/>
   </g>
