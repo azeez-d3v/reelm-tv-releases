@@ -4,7 +4,7 @@ A film and series player for Android TV, made for the remote.
 
 **Download:** [tv.azeez.app](https://tv.azeez.app) · or the newest APK directly: [reelm-tv.apk](https://github.com/azeez-d3v/reelm-tv-releases/releases/latest/download/reelm-tv.apk)
 
-![A title's page on the television, the film playing behind it](site/img/title-live.jpg)
+![Home on the television: the highlighted title across the top, rows of posters under it](site/img/home.jpg)
 
 ## What it does
 

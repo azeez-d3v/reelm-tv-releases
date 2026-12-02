@@ -1,9 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <!-- Reelm TV: the mark in House Lights. Room black, the letter in screen
-       white, its play-shaped counter lit in aisle amber. -->
+  <!-- Reelm TV: the mark, "Projector" (2026-11-30), on room black. The R in
+       screen white with the play triangle cut out of its bowl; its leg a beam
+       of amber light fading out. Drawn on its 116 x 100 grid at 4x, centred
+       on (57, 50) of that grid: right of the letter's middle, so the R and its
+       faint beam sit balanced, and every inked point within 294 of the
+       centre, inside the adaptive icon's safe zone (a circle of radius 313). -->
+  <defs>
+    <linearGradient id="beam" x1="44" y1="60" x2="112" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffdca6"/>
+      <stop offset=".45" stop-color="#ffb347"/>
+      <stop offset="1" stop-color="#ffb347" stop-opacity=".12"/>
+    </linearGradient>
+  </defs>
   <rect width="1024" height="1024" fill="#050505"/>
-  <g transform="translate(132.5 160) scale(11)">
-    <path fill="#ffb347" d="M28 24v10h5l9-5-9-5h-5Z"/>
-    <path fill="#f4efe6" fill-rule="evenodd" d="M17 50V14h17c11.1 0 18 5.9 18 15.8 0 6.3-3.5 11.1-9.7 13.5L52 50H38.8l-8.7-7H28v7H17Zm11-26v10h5l9-5-9-5h-5Z"/>
+  <g transform="translate(284 312) scale(4)">
+    <path fill="url(#beam)" d="M38 58 58 56 116 94H60Z"/>
+    <path fill="#f4efe6" fill-rule="evenodd" d="M8 6H52a27 27 0 0 1 0 54H32V94H8ZM35 19v28l24.2-14Z"/>
   </g>
 </svg>
