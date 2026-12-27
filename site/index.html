@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Reelm TV: download for Android TV</title>
-    <meta name="description" content="Reelm TV is a film and series player for Android TV, made for the remote. Download the APK, see what it does and how to install it." />
+    <title>Reelm TV 0.5.3 for Android TV and Google TV</title>
+    <meta name="description" content="Download Reelm TV 0.5.3 for Android TV and Google TV. Scan a QR code to sign in with Google on your phone or use your TV remote." />
     <meta name="theme-color" content="#050505" />
     <link rel="icon" href="img/mark.svg" type="image/svg+xml" />
     <link rel="preload" href="fonts/Jost-Variable.woff2" as="font" type="font/woff2" crossorigin />
@@ -83,6 +83,13 @@
         height: 40px;
       }
 
+      header a {
+        margin-left: auto;
+        color: var(--reading);
+        font-size: 17px;
+        font-weight: 400;
+      }
+
       h1 {
         max-width: 17ch;
         margin: clamp(20px, 6vw, 72px) 0 0;
@@ -111,13 +118,14 @@
 
       .button {
         display: inline-flex;
+        justify-content: center;
         align-items: center;
         gap: 12px;
         min-height: 60px;
-        padding: 0 30px;
+        padding: 0 clamp(14px, 4vw, 30px);
         background: var(--white);
         color: var(--room);
-        font-size: 21px;
+        font-size: clamp(18px, 5vw, 21px);
         font-weight: 500;
         line-height: 1;
         text-decoration: none;
@@ -147,6 +155,21 @@
       .facts b {
         color: var(--amber);
         font-weight: 500;
+      }
+
+      .upgrade {
+        max-width: 69ch;
+        margin: 26px 0 0;
+        padding-left: 16px;
+        border-left: 2px solid var(--amber);
+        color: var(--reading);
+        font-size: 17px;
+      }
+
+      .upgrade strong,
+      ol strong {
+        font-weight: 500;
+        color: var(--white);
       }
 
       .screen {
@@ -274,19 +297,21 @@
       <header>
         <img src="img/mark.svg" alt="" width="40" height="40" />
         Reelm TV
+        <a href="#install">Install &amp; sign in</a>
       </header>
 
       <main>
         <h1>Films and series, made for the remote.</h1>
-        <p class="lede">Reelm TV is a player for Android TV. It finds a title, plays it with the television's own decoders, and stays out of the way while it does.</p>
+        <p class="lede">Watch on Android TV or Google TV. Now you can scan a QR code and sign in with Google on your phone.</p>
 
         <div class="get">
           <a class="button" href="/apk">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></svg>
             Download for Android TV
           </a>
-          <p class="facts">Version <b id="version">0.5.1</b> · <span id="size">12 MB</span> · Android 7 or later · updates itself</p>
+          <p class="facts">Version <b id="version">0.5.3</b> · <span id="size">12 MB</span> · Android 7+ · 32-bit and 64-bit ARM</p>
         </div>
+        <p class="upgrade"><strong>Updating from 0.5.1 or earlier?</strong> The signing key changed. Installing 0.5.3 requires removing the old app, which erases your local sign-in, saved titles and watch history.<br><strong>On 0.5.2?</strong> Choose Update to keep your data.</p>
 
         <figure class="screen">
           <img src="img/home.jpg" width="1600" height="900" alt="Home on the television: the highlighted title's picture across the top with its name and how much is left, the menu down the left, and a row of posters with a cone of light standing on the highlighted one." />
@@ -316,8 +341,8 @@
             <p>Films are decoded by the set, not by a web page, so 4K and surround sound play as the television plays anything else.</p>
           </li>
           <li>
-            <h3>No ads, and it keeps itself current</h3>
-            <p>Nothing plays before or over a film. A new version is fetched and installed when the app starts.</p>
+            <h3>Sign in with your phone</h3>
+            <p>Use your phone’s camera and Google account to sign in to FebCloud, formerly FebBox. You can still use the remote.</p>
           </li>
         </ul>
 
@@ -332,17 +357,19 @@
           </figure>
         </div>
 
-        <h2>Putting it on a television</h2>
+        <h2 id="install">Install and sign in</h2>
         <ol>
-          <li>On the television, open a browser or the Downloader app and go to <code>tv.azeez.app/apk</code>. The APK downloads.</li>
-          <li>Open it. The television asks once whether that app may install others; allow it, then choose Install.</li>
-          <li>Start Reelm TV and sign in with Google. It plays from your own FebBox account, so it asks for that sign-in and nothing else.</li>
+          <li>On your TV, open a browser or Downloader and go to <a href="/apk"><code>tv.azeez.app/apk</code></a>.</li>
+          <li>Open the APK. If prompted, allow the browser or Downloader to install apps, then choose <strong>Install</strong> or <strong>Update</strong>.</li>
+          <li>Open Reelm TV and select <strong>Use QR code</strong>. Scan the code on your own TV with your phone. To use the remote instead, choose <strong>Sign in with Google</strong> on the TV.</li>
+          <li>On your phone, check that the page is on <strong>tv.azeez.app</strong>. Enter the six digits shown on the TV and choose <strong>Continue with Google</strong>. The code expires in five minutes.</li>
+          <li>Check the FebCloud account name on the TV. If it’s yours, select <strong>Continue</strong>. Otherwise, select <strong>Cancel</strong>.</li>
         </ol>
       </main>
 
       <footer>
-        <p>Every version is published at <a href="https://github.com/azeez-d3v/reelm-tv-releases/releases">github.com/azeez-d3v/reelm-tv-releases</a>.</p>
-        <p>Reelm TV is a player. It is not affiliated with FebBox or with any film, series or studio shown here.</p>
+        <p><a href="https://github.com/azeez-d3v/reelm-tv-releases/releases/tag/v0.5.3-manual">0.5.3 release notes and APK checksum</a> · <a href="https://github.com/azeez-d3v/reelm-tv-releases/releases">All versions</a></p>
+        <p>Reelm TV is an independent player with no affiliation to FebCloud, Google or any film, series or studio shown here.</p>
       </footer>
     </div>
 
@@ -351,9 +378,11 @@
       fetch("https://api.github.com/repos/azeez-d3v/reelm-tv-releases/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
         .then((response) => (response.ok ? response.json() : null))
         .then((release) => {
-          const apk = release && release.assets && release.assets.find((asset) => asset.name.endsWith(".apk"));
-          if (!apk || !/^v?\d+\.\d+/.test(release.tag_name)) return;
-          document.getElementById("version").textContent = release.tag_name.replace(/^v/, "");
+          const apk = release?.assets?.find((asset) => asset.name === "reelm-tv.apk");
+          const version = release?.tag_name?.match(/^v?(\d+\.\d+\.\d+)(?:-manual)?$/)?.[1];
+          const label = document.getElementById("version");
+          if (!apk || !version || version.localeCompare(label.textContent, "en", { numeric: true }) < 0) return;
+          label.textContent = version;
           document.getElementById("size").textContent = Math.round(apk.size / 1e6) + " MB";
         })
         .catch(() => {});
